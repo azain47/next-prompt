@@ -2,6 +2,8 @@
 
 A Claude Code mod that suggests your next message. When Claude finishes a turn, the suggestion appears as dim text in the empty prompt box. Press Tab to take it, or type to ignore it. Nothing is sent until you press Enter.
 
+![After Claude answers, a dim suggestion appears in the prompt box. Pressing Tab turns it into normal text.](assets/demo.gif)
+
 It replaces Claude Code's built-in prompt suggestion.
 
 ## Install
