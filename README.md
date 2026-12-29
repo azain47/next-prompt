@@ -24,13 +24,21 @@ Tested in the terminal on Claude Code 2.1.358.
 
 ## How it works
 
-After each finished turn, the mod asks your session's own model one extra question about the conversation, at low effort. The request goes through your Claude Code session and reuses its prompt cache. It counts toward your usage. Interrupted turns and subagent turns are skipped.
+After each finished turn, the mod asks your session's own model one extra question about the conversation, at the session's own effort level. The request goes through your Claude Code session and reuses its prompt cache. It counts toward your usage, and longer conversations cost more. Interrupted turns and subagent turns are skipped.
 
 There is no suggestion when the conversation is personal, or when a quiz answer would be given away.
 
 ## Change the prompt
 
 The prompt is in [`hooks/prompt.ts`](hooks/prompt.ts). Fork the repository, edit it, and install from your fork.
+
+## Update
+
+```
+claude plugin update next-prompt@next-prompt
+```
+
+Then restart Claude Code.
 
 ## Turn it off
 

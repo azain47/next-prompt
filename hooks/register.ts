@@ -29,8 +29,10 @@ function parse(reply: string): Parsed {
 async function suggest($: EngineInterface, signal: AbortSignal, attempt: number) {
   if (signal.aborted) return
 
+  // No `effort` here: on some models (Sonnet 4.6) a level other than the
+  // session's misses the prompt cache and saves the whole conversation again.
   const reply = await $.model.fork(
-    { prompt: `${PROMPT}\n\n${REPLY_SHAPE}`, effort: 'low' },
+    { prompt: `${PROMPT}\n\n${REPLY_SHAPE}` },
     { signal },
   )
 

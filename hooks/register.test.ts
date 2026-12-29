@@ -15,6 +15,7 @@ const usage = {
 function engine(on: On, replies: (string | undefined)[]) {
   const clock = mock.clock(on)
   const prompts: string[] = []
+  const efforts: unknown[] = []
   const shown: string[] = []
 
   on('ui.log', () => ({ value: undefined }))
@@ -23,13 +24,14 @@ function engine(on: On, replies: (string | undefined)[]) {
   on('prompt.suggest', (_, e) => { shown.push(e.text); return { isShown: true } })
   on('model.fork', (_, e) => {
     prompts.push(e.prompt)
+    efforts.push(e.effort)
     const text = replies.shift()
     return text === undefined
       ? { value: { isAnswered: false, reason: 'nothing-to-fork' } }
       : { value: { isAnswered: true, text, usage } }
   })
 
-  return { clock, prompts, shown }
+  return { clock, prompts, efforts, shown }
 }
 
 test('a finished turn shows the suggestion, asked with the exact prompt', async ($, on) => {
@@ -75,4 +77,11 @@ test('a new turn cancels the pending suggestion', async ($, on) => {
   await $.turn.start({ text: 'next', turnId: 't2' })
   await clock.advance(5000)
   expect([...prompts, ...shown]).toEqual([])
+})
+
+test("the session's effort is kept, so the prompt cache is reused", async ($, on) => {
+  const { clock, efforts } = engine(on, ['{"suggestion": "run the tests"}'])
+  await $.turn.complete(TURN)
+  await clock.advance(5000)
+  expect(efforts).toEqual([undefined])
 })
