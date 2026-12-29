@@ -1,0 +1,14 @@
+{
+  "name": "next-prompt",
+  "description": "The next-prompt mod for Claude Code",
+  "owner": {
+    "name": "Azain"
+  },
+  "plugins": [
+    {
+      "name": "next-prompt",
+      "source": "./",
+      "description": "Suggests your next message in the Claude Code prompt box after each turn"
+    }
+  ]
+}

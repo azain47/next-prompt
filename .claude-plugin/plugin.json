@@ -1,0 +1,7 @@
+{
+  "name": "next-prompt",
+  "version": "0.1.0",
+  "description": "Suggests your next message in the Claude Code prompt box after each turn",
+  "author": { "name": "Azain" },
+  "license": "MIT"
+}
